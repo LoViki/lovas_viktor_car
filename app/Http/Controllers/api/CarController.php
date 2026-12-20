@@ -93,5 +93,33 @@ class CarController extends Controller
             'message' => 'Autó sikeresen törölve.'
         ], 200);
     }
+
+
+    // POST /api/types
+    public function storeType(Request $request)
+    {
+        $id = DB::table('types')->insertGetId([
+            'name' => $request->input('name'),
+        ]);
+
+        return response()->json([
+            'message' => 'Típus sikeresen létrehozva.',
+            'id' => $id,
+        ], 201);
+    }
+
+    // POST /api/colors
+    public function storeColor(Request $request)
+    {
+        $id = DB::table('colors')->insertGetId([
+            'name' => $request->input('name'),
+        ]);
+
+        return response()->json([
+            'message' => 'Szín sikeresen létrehozva.',
+            'id' => $id,
+        ], 201);
+    }
+
     
 }

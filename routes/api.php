@@ -21,3 +21,7 @@ Route::put('/cars/{id}', [CarController::class, 'update']);
 
 // Autó törlése azonosító alapján
 Route::delete('/cars/{id}', [CarController::class, 'destroy']);
+
+// types és colors táblák felvitele
+Route::post('/types', [CarController::class, 'storeType']);
+Route::post('/colors', [CarController::class, 'storeColor']);
